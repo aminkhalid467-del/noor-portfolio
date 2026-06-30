@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor Fatima | Portfolio</title>
+    <style>
+        /* --- Clean & Different Design Setup --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0b0f17;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        /* --- Premium Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background: #0b0f17;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+        .logo span { color: #0df2c9; }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        nav ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: 0.2s ease;
+        }
+        nav ul li a:hover { color: #0df2c9; }
+
+        /* --- Custom Hero Layout --- */
+        .hero-section {
+            padding: 100px 8% 80px 8%;
+            max-width: 950px;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0df2c9;
+            margin-bottom: 25px;
+        }
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.75;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+        .btn-container {
+            display: flex;
+            gap: 20px;
+        }
+        .btn {
+            padding: 14px 32px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background-color: #0df2c9;
+            color: #0b0f17;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #0bcfa9;
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+        }
+        .btn-secondary:hover {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.02);
+            transform: translateY(-1px);
+        }
+
+        /* --- Sections Style --- */
+        .section {
+            padding: 80px 8%;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 35px;
+            text-align: center;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .section-title span { 
+            color: #0df2c9;
+        }
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #94a3b8;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 50px auto;
+        }
+
+        /* --- Custom Professional Table Layout --- */
+        .table-container {
+            max-width: 950px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #121824;
+        }
+        th {
+            background-color: #1a2333;
+            color: #0df2c9;
+            text-align: left;
+            padding: 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        td {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* --- Projects Different Grid --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        .project-card {
+            background: #121824;
+            border-radius: 8px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.2s ease;
+        }
+        .project-card:hover {
+            border-color: rgba(13, 242, 201, 0.2);
+            background: #151c2a;
+        }
+        .project-card h3 {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .project-card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .tag {
+            display: inline-block;
+            background: rgba(13, 242, 201, 0.06);
+            color: #0df2c9;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* --- Distinct Contact Section --- */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        .contact-box {
+            background: #121824;
+            padding: 16px 30px;
+            border-radius: 6px;
+            color: #cbd5e1;
+            font-weight: 500;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; }
+            .hero-section h1 { font-size: 2.6rem; }
+            .subtitle { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Noor<span>Fatima.</span></div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About & Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Hero Section -->
+    <section class="hero-section" id="home">
+        <h1>Hi, I'm Noor Fatima</h1>
+        <div class="subtitle">Computer Science Graduate</div>
+        <p class="description">
+            A passionate and motivated Computer Science graduate with a strong eye for design. I love building beautiful, user-friendly websites and exploring new digital trends. Ready to bring fresh ideas and creative solutions to the tech world!
+        </p>
+        <div class="btn-container">
+            <a href="cv.pdf" target="_blank" class="btn btn-primary">View CV</a>
+            <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+        </div>
+    </section>
+
+    <!-- About & Education Section -->
+    <section class="section" id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <p class="about-text">
+            Graduated from Superior College, Faisalabad (Affiliated with GCUF) with a 3.42 CGPA. I specialize in crafting clean front-end web layouts and transforming creative concepts into responsive digital experiences.
+        </p>
+
+        <h2 class="section-title" style="margin-top: 30px;">My <span>Education</span></h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Degree / Certificate</th>
+                        <th>Institute / College</th>
+                        <th>Passing Year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>BS Computer Science (BSCS)</strong></td>
+                        <td>Superior College, Faisalabad (GCUF Affiliated)</td>
+                        <td>2026</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ICS</strong></td>
+                        <td>Shiblee College, Faisalabad</td>
+                        <td>2022</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <h2 class="section-title">My <span>Projects</span></h2>
+        <div class="projects-grid">
+            
+            <!-- Project 1: Voting System -->
+            <div class="project-card">
+                <h3>🗳️ Online Voting System</h3>
+                <p>My final year degree project designed to manage secure user panels, clean layout structures, and essential data controls for digital voting flow.</p>
+                <span class="tag">Web Project</span>
+            </div>
+
+            <!-- Project 2: My Bakers Layout -->
+            <div class="project-card">
+                <h3>🍰 My Bakers Layout</h3>
+                <p>A beautiful local bakery shop web interface focusing on sleek visual presentation, product catalogs, and fully responsive responsiveness.</p>
+                <span class="tag">HTML & CSS</span>
+            </div>
+
+            <!-- Project 3: Amin Khalid Fabrics -->
+            <div class="project-card">
+                <h3>👔 Amin Khalid Fabrics</h3>
+                <p>A tailored web interface showcasing store garments and collections with smooth interactive design and structured display blocks.</p>
+                <span class="tag">Frontend Layout</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+        <div class="contact-container">
+            <div class="contact-box">📞 0320-6404807</div>
+            <div class="contact-box">📧 aminkhalid47@gmail.com</div>
+            <div class="contact-box">📍 Faisalabad, Pakistan</div>
+        </div>
+    </section>
+
+</body>
+</html>
